@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cakes</title>
+
+<style>
+
+/* BODY */
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f9ff;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:linear-gradient(90deg,#0f4c81,#1e90ff);
+    padding:15px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    border-radius:0 0 12px 12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.navbar a{
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.15);
+    padding:10px 18px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    background:white;
+    color:#1e90ff;
+    transform:translateY(-2px);
+}
+
+/* TITLE */
+
+.cakes-title{
+    text-align:center;
+    color:white;
+    font-size:42px;
+    font-weight:bold;
+    background:linear-gradient(90deg,#0f4c81,#1e90ff);
+    padding:15px 30px;
+    border-radius:12px;
+    width:fit-content;
+    margin:30px auto;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* SECTION TITLE */
+
+.section-title{
+    text-align:center;
+    margin-top:40px;
+}
+
+.section-title h2{
+    color:#0a58ca;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#555;
+    font-size:18px;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    padding:30px;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.12);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 25px rgba(30,144,255,0.35);
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    transition:0.4s;
+}
+
+.card:hover img{
+    transform:scale(1.05);
+}
+
+.card-content{
+    padding:22px;
+    text-align:center;
+}
+
+.card-content h3{
+    color:#0a58ca;
+    margin-bottom:10px;
+    font-size:26px;
+}
+
+.card-content p{
+    color:#666;
+    font-size:16px;
+}
+
+.price{
+    margin-top:12px;
+    font-size:24px;
+    font-weight:bold;
+    color:#1e90ff;
+}
+
+/* FOOTER */
+
+.footer-text{
+    text-align:center;
+    color:white;
+    background:linear-gradient(90deg,#0f4c81,#1e90ff);
+    padding:12px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    width:fit-content;
+    margin:20px auto;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}/* BUTTON */
+
+.btn{
+    text-decoration:none;
+    background:linear-gradient(90deg,#0f4c81,#1e90ff);
+    color:white;
+    padding:14px 28px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(30,144,255,0.3);
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:linear-gradient(90deg,#1e90ff,#0f4c81);
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px rgba(30,144,255,0.4);
+}
+/* ACTIVE PAGE */
+
+.navbar a.active{
+    background:white;
+    color:#1e90ff;
+}
+/* ADD THIS CSS */
+
+.order-btn{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+    background:linear-gradient(90deg,#25D366,#128C7E);
+    color:white;
+    padding:12px 22px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(37,211,102,0.3);
+}
+
+.order-btn:hover{
+    transform:translateY(-3px);
+    background:linear-gradient(90deg,#128C7E,#25D366);
+}
+
+
+/* MOBILE */
+
+@media (max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .navbar a{
+        width:90%;
+        text-align:center;
+    }
+
+    .cakes-title{
+        font-size:32px;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="cakes.html">Cakes</a>
+    <a href="special-cakes.html" class="active">Special Cakes</a>
+    <a href="custom-cakes.html">Custom Cakes</a>
+    <a href="desserts.html">Desserts</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+
+<header>
+    <h1 class="cakes-title">Special Cakes</h1>
+</header>
+
+
+<section id="cakes">
+
+<div class="section-title">
+    <h2>Our Special Cakes Collection</h2>
+    <p>Premium homemade cakes for every celebration</p>
+   <p>Freshly made sweet treats</p>
+
+</div>
+
+<div class="grid">
+
+
+
+
+<section id="Special Cake">
+
+<div class="section-title">
+</div>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://inbloombakery.com/wp-content/uploads/2022/09/Honey-Almond-Cake-FI.jpg">
+<div class="card-content">
+<h3>Honey Almont Cake</h3>
+<p>Fresh&rich Honey&Almont</p>
+<div class="price">₹1099/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20Honey%20Almond%20Cake" class="order-btn">
+Order 
+ </a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://hips.hearstapps.com/hmg-prod/images/coffee-toffee-crunch-cake-1601569060.jpg?crop=0.900xw:0.693xh;0.0603xw,0.208xh&resize=1200:*">
+<div class="card-content">
+<h3>Toffe Cake</h3>
+<p>Luxury Toffe Flavour</p>
+<div class="price">₹1099/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20Toffe%20Cake" class="order-btn">
+Order 
+ </a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTSukuNrAynd7d1zssCVnZtLPbJR_PSMQdIiA&s">
+<div class="card-content">
+<h3>Redbee Cake</h3>
+<p>Chocolate Vanilla&Red Velvet combo</p>
+<div class="price">₹1099/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20Redbee%20Cake" class="order-btn">
+Order 
+ </a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://thebakeshopindia.com/cdn/shop/files/46.jpg?v=1685278789&width=1920">
+<div class="card-content">
+<h3>Rasmalai cake</h3>
+<p>Luxury Rasmalai Flavour</p>
+<div class="price">₹1149/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20Rasmalai%20Cake" class="order-btn">
+Order 
+ </a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://loveandcheesecake.com/cdn/shop/files/ChocolateBanoffeeCakecopy.jpg?v=1735633795">
+<div class="card-content">
+<h3>Banoffee Cake</h3>
+<p>Rich Banoffee Flavour</p>
+<div class="price">₹1099/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20Banoffee%20Cake" class="order-btn">
+Order 
+ </a>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<div class="section-title">
+<h2>Cake toppings and decorations are available at an additional cost</h2>
+
+</section>
+
+</div>
+<div class="card-content">
+
+
+</section>
+
+
+
+
+
+<!-- FOOTER -->
+
+<footer>
+    <p class="footer-text">
+        SINI_MAKES-2026 @ Designed By SANIN
+    </p>
+</footer>
+
+</body>
+</html>

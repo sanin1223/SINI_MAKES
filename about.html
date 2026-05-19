@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>SINI MAKES | About</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#f7fbff,#eef6ff,#ffffff);
+    color:#222;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:linear-gradient(90deg,#0f4c81,#1e90ff);
+    padding:18px 25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:14px;
+    border-radius:0 0 18px 18px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.18);
+}
+
+.navbar a{
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.12);
+    padding:12px 22px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:0.5px;
+    transition:all 0.35s ease;
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+.navbar a:hover{
+    background:white;
+    color:#1e90ff;
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 8px 18px rgba(0,0,0,0.15);
+}
+
+.navbar a.active{
+    background:white;
+    color:#1e90ff;
+}
+
+/* HERO */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:80px 8%;
+}
+
+.about-container{
+    width:100%;
+    max-width:1200px;
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+/* IMAGE CARD */
+
+.image-box{
+    position:relative;
+}
+
+.image-box::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#1e90ff,#0f4c81);
+    border-radius:35px;
+    top:20px;
+    left:20px;
+    z-index:-1;
+    opacity:0.25;
+}
+
+.image-card{
+    background:white;
+    padding:18px;
+    border-radius:35px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+    overflow:hidden;
+    transition:0.4s;
+}
+
+.image-card:hover{
+    transform:translateY(-10px);
+}
+
+.image-card img{
+    width:100%;
+    height:520px;
+    object-fit:cover;
+    border-radius:25px;
+    transition:0.4s;
+}
+
+.image-card:hover img{
+    transform:scale(1.04);
+}
+
+/* TEXT SECTION */
+
+.about-text h4{
+    color:#1e90ff;
+    font-size:20px;
+    margin-bottom:10px;
+    letter-spacing:2px;
+}
+
+.about-text h1{
+    font-size:58px;
+    line-height:1.1;
+    margin-bottom:25px;
+    color:#0f4c81;
+}
+
+.about-text p{
+    font-size:18px;
+    line-height:1.9;
+    color:#555;
+    margin-bottom:35px;
+}
+
+/* FEATURES */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+    margin-bottom:35px;
+}
+
+.feature{
+    background:white;
+    padding:18px;
+    border-radius:18px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    transition:0.35s;
+}
+
+.feature:hover{
+    transform:translateY(-5px);
+}
+
+.feature h3{
+    color:#0f4c81;
+    margin-bottom:8px;
+    font-size:18px;
+}
+
+.feature p{
+    font-size:14px;
+    line-height:1.7;
+    margin:0;
+}
+
+/* BUTTONS */
+
+.buttons{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    text-decoration:none;
+    padding:15px 28px;
+    border-radius:14px;
+    font-weight:600;
+    transition:0.35s;
+}
+
+.primary-btn{
+    background:linear-gradient(90deg,#0f4c81,#1e90ff);
+    color:white;
+    box-shadow:0 10px 25px rgba(30,144,255,0.3);
+}
+
+.primary-btn:hover{
+    transform:translateY(-4px);
+}
+
+.whatsapp-btn{
+    background:linear-gradient(90deg,#25D366,#128C7E);
+    color:white;
+    box-shadow:0 10px 25px rgba(37,211,102,0.3);
+}
+
+.whatsapp-btn:hover{
+    transform:translateY(-4px);
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:40px;
+    padding:25px;
+    text-align:center;
+    background:linear-gradient(90deg,#0f4c81,#1e90ff);
+    color:white;
+    font-weight:500;
+    letter-spacing:1px;
+}
+
+/* MOBILE */
+
+@media(max-width:950px){
+
+    .about-container{
+        grid-template-columns:1fr;
+    }
+
+    .about-text{
+        text-align:center;
+    }
+
+    .about-text h1{
+        font-size:42px;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+
+    .buttons{
+        justify-content:center;
+    }
+
+    .image-card img{
+        height:400px;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        padding:20px;
+    }
+
+    .navbar a{
+        width:90%;
+        text-align:center;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .about-text h1{
+        font-size:34px;
+    }
+
+    .about-text p{
+        font-size:16px;
+    }
+
+    .image-card img{
+        height:320px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="index.html">Home</a>
+    <a href="cakes.html">Cakes</a>
+    <a href="special-cakes.html">Special Cakes</a>
+    <a href="custom-cakes.html">Custom Cakes</a>
+    <a href="desserts.html">Desserts</a>
+    <a href="about.html" class="active">About</a>
+    <a href="contact.html">Contact</a>
+
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+<div class="about-container">
+
+    <!-- IMAGE -->
+
+    <div class="image-box">
+
+        <div class="image-card">
+            <img src="logo.jpg" alt="SINI MAKES">
+        </div>
+
+    </div>
+
+    <!-- TEXT -->
+
+    <div class="about-text">
+
+        <h4>WELCOME TO</h4>
+
+        <h1>SINI MAKES</h1>
+
+        <p>
+            SINI MAKES is a homemade bakery filled with passion,
+            creativity, and sweetness. We create fresh cakes,
+            desserts, cupcakes, and custom sweet treats using
+            premium ingredients and homemade love.
+
+            Every order is specially crafted to make your
+            celebrations unforgettable and full of happiness.
+        </p>
+
+        <!-- FEATURES -->
+
+        <div class="features">
+
+            <div class="feature">
+                <h3>Fresh Everyday</h3>
+                <p>Freshly baked cakes and desserts prepared daily.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Premium Quality</h3>
+                <p>Only high-quality ingredients are used in every recipe.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Custom Designs</h3>
+                <p>Beautiful custom cakes for birthdays and celebrations.</p>
+            </div>
+
+            <div class="feature">
+                <h3>Made With Love</h3>
+                <p>Homemade care and sweetness in every bite.</p>
+            </div>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="buttons">
+
+            <a href="cakes.html" class="btn primary-btn">
+                Explore Cakes
+            </a>
+
+            <a href="https://wa.me/911234567890" class="btn whatsapp-btn">
+                Order on WhatsApp
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    SINI MAKES © 2026 | Designed By SANIN
+
+</footer>
+
+</body>
+</html>

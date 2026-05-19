@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Cakes</title>
+
+<style>
+
+/* BODY */
+
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f9ff;
+}
+.order-btn{
+    display:inline-block;
+    margin-top:15px;
+    text-decoration:none;
+    background:linear-gradient(90deg,#25D366,#128C7E);
+    color:white;
+    padding:12px 22px;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:bold;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(37,211,102,0.3);
+}
+
+.order-btn:hover{
+    transform:translateY(-3px);
+    background:linear-gradient(90deg,#128C7E,#25D366);
+    box-shadow:0 8px 18px rgba(37,211,102,0.4);
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:linear-gradient(90deg,#0f4c81,#1e90ff);
+    padding:15px;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    border-radius:0 0 12px 12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.navbar a{
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.15);
+    padding:10px 18px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    background:white;
+    color:#1e90ff;
+    transform:translateY(-2px);
+}/* BUTTON */
+
+.btn{
+    text-decoration:none;
+    background:linear-gradient(90deg,#0f4c81,#1e90ff);
+    color:white;
+    padding:14px 28px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    box-shadow:0 5px 15px rgba(30,144,255,0.3);
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:linear-gradient(90deg,#1e90ff,#0f4c81);
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px rgba(30,144,255,0.4);
+}
+/* Navbar */
+nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    padding:20px;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter:blur(5px);
+}
+
+/* Navbar Buttons */
+nav a{
+    text-decoration:none;
+    color:white;
+    background:linear-gradient(45deg,#007BFF,#00BFFF);
+    padding:12px 22px;
+    border-radius:30px;
+    font-size:17px;
+    font-weight:bold;
+    transition:0.3s;
+    box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* TITLE */
+
+.cakes-title{
+    text-align:center;
+    color:white;
+    font-size:42px;
+    font-weight:bold;
+    background:linear-gradient(90deg,#0f4c81,#1e90ff);
+    padding:15px 30px;
+    border-radius:12px;
+    width:fit-content;
+    margin:30px auto;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* SECTION TITLE */
+
+.section-title{
+    text-align:center;
+    margin-top:40px;
+}
+
+.section-title h2{
+    color:#0a58ca;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#555;
+    font-size:18px;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    padding:30px;
+}
+/* ACTIVE PAGE */
+
+.navbar a.active{
+    background:white;
+    color:#1e90ff;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.12);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 10px 25px rgba(30,144,255,0.35);
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    transition:0.4s;
+}
+
+.card:hover img{
+    transform:scale(1.05);
+}
+
+.card-content{
+    padding:22px;
+    text-align:center;
+}
+
+.card-content h3{
+    color:#0a58ca;
+    margin-bottom:10px;
+    font-size:26px;
+}
+
+.card-content p{
+    color:#666;
+    font-size:16px;
+}
+
+.price{
+    margin-top:12px;
+    font-size:24px;
+    font-weight:bold;
+    color:#1e90ff;
+}
+
+/* FOOTER */
+
+.footer-text{
+    text-align:center;
+    color:white;
+    background:linear-gradient(90deg,#0f4c81,#1e90ff);
+    padding:12px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+    width:fit-content;
+    margin:20px auto;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* MOBILE */
+
+@media (max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .navbar a{
+        width:90%;
+        text-align:center;
+    }
+
+    .cakes-title{
+        font-size:32px;
+    }
+
+    .card img{
+        height:220px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="cakes.html" class="active">Cakes</a>
+    <a href="special-cakes.html">Special Cakes</a>
+    <a href="custom-cakes.html">Custom Cakes</a>
+    <a href="desserts.html">Desserts</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+
+<header>
+    <h1 class="cakes-title">Our Cakes</h1>
+</header>
+
+
+<section id="cakes">
+
+<div class="section-title">
+    <h2>Our Cake Collection</h2>
+    <p>Premium homemade cakes for every celebration</p>
+</div>
+
+<div class="grid">
+
+
+
+<div class="card">
+    <img src="https://gurgaonbakers.com/wp-content/uploads/2020/12/classic-black-forest-cake.jpg">
+    <div class="card-content">
+        <h3>Black Forest</h3>
+        <p>Classic black forest special</p>
+        <div class="price">₹599/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20Black%20Forest%20Cake" class="order-btn">
+Order 
+ </a>
+    </div>
+</div>
+
+
+
+<div class="card">
+    <img src="https://cookingfromheart.com/wp-content/uploads/2021/10/Eggless-White-Forest-Cake-3.jpg">
+    <div class="card-content">
+        <h3>White Forest</h3>
+        <p>Soft cream cake</p>
+        <div class="price">₹649/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20white%20Forest%20Cake" class="order-btn">
+Order 
+ </a>
+
+    </div>
+</div>
+
+
+
+<div class="card">
+    <img src="https://www.fnp.com/images/pr/x/v20221205202813/cream-drop-chocolate-cake_1.jpg">
+    <div class="card-content">
+        <h3>Chocolate Cake</h3>
+        <p>Rich chocolate layered cake</p>
+        <div class="price">₹599/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20chocolate%20Cake" class="order-btn">
+Order
+ </a>
+
+    </div>
+</div>
+
+
+
+<div class="card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDBAlh_H8Ccl1ZjYmGMQrFKEO7dU9Lgx7hPA&s">
+    <div class="card-content">
+        <h3>Red Velvet Cake</h3>
+        <p>Soft red velvet cream cake</p>
+        <div class="price">₹849/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20red%20velvet%20Cake" class="order-btn">
+Order 
+ </a>
+
+    </div>
+</div>
+
+<div class="card">
+<img src="https://assets.winni.in/product/primary/2022/9/73524.jpeg?dpr=1&w=1000">
+<div class="card-content">
+<h3>Pineapple Cake</h3>
+<p>Fresh pineapple </p>
+<div class="price">₹799/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20pineapple%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://toujours.co.in/cdn/shop/products/Chocolate-Oreo-Cake.jpg?v=1679651489">
+<div class="card-content">
+<h3>Oreo Cake</h3>
+<p>Loaded Oreo chocolate cake</p>
+<div class="price">₹799/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20oreo%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://media.istockphoto.com/id/1412120355/photo/delicious-glazed-mango-no-baked-cheese-cake-with-fresh-diced-mango-pulp-topping-on-bright.jpg?s=612x612&w=0&k=20&c=gDFibdcqmwC7bJTapo4t9HDXAQN_HYLOUhi8VNHDSR8=">
+<div class="card-content">
+<h3>Mango Cake</h3>
+<p>Fresh mango cream delight</p>
+<div class="price">₹849/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20mango%20Cake" class="order-btn">
+Order
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://assets.winni.in/c_limit,dpr_1,fl_progressive,q_80,w_1000/53350_ferrero-rocher-choco-cake.jpeg">
+<div class="card-content">
+<h3>Ferrero Rocher Cake</h3>
+<p>Luxury hazelnut chocolate cake</p>
+<div class="price">₹1249/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20ferrero%20rocher%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://www.onlinedelivery.in/images/thumbnails/424/420/detailed/36/2558307c-2e91-4360-80e0-39ea0a364b8c.jpg">
+<div class="card-content">
+<h3>Strawberry Forest (pink)</h3>
+<p>Delicious Strawberry Flavour</p>
+<div class="price">₹699/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20stawberry%20forest%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://hdrecipe.com/wp-content/uploads/2025/08/complete-chocolate-ganache-cake-on-a-white-ceramic-cake-stand.webp">
+<div class="card-content">
+<h3>chocolate Ganache cake</h3>
+<p>Rich chocolate Ganache Flavour</p>
+<div class="price">₹749/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20chocolate%20ganache%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT4fPXtTIh9c-xU0_S6c27WrFfSeGZIMZDJ7w&s">
+<div class="card-content">
+<h3>Vanilla Cake</h3>
+<p>Soft vanilla cream cake</p>
+<div class="price">₹499/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20vanilla%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://hotovenbakers.in/cdn/shop/products/Butterscotch-Cake-Thekkekara-s-Hot-Oven-Bakers-1667922340.jpg?v=1748865409">
+<div class="card-content">
+<h3>Butter Scotch Cake</h3>
+<p>Rich Caremal candy + nuts(Cashew)</p>
+<div class="price">₹849/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20butter%20scotch%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://cdn.dotpe.in/longtail/store-items/7835516/nx0fo730.jpeg">
+<div class="card-content">
+<h3>Butter Scotch (full nut covering)</h3>
+<p>Rich Cashew Nut&Almont Flavour</p>
+<div class="price">₹999/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20butter%20scotch%20(full nut covering)%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvFJ74gsPvX6Dj4q25WdVIBeUQOY0Y7rUEFw&s">
+<div class="card-content">
+<h3>Milky Butter Scotch</h3>
+<p>Rich Caremal and White Ganache Filling</p>
+<div class="price">₹999/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20milky%20butter%20scotch%20cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRtaFltg9R6Vs2yzxtvAVK8UQAxjWwIZxkH_w&s">
+<div class="card-content">
+<h3>Red Velvet Cheese Cake</h3>
+<p>Rich Cheese Taste</p>
+<div class="price">₹949/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20red%20velvet%20Cheese%20cke" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKjLwrG5lmbxaWnsGluj12-0ETB9svGKQOeg&s">
+<div class="card-content">
+<h3>Choco Velvet Cake</h3>
+<p>Rich chocolate and Red Velvet combo</p>
+<div class="price">₹999/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20choco%20velvet%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://hotovenbakers.in/cdn/shop/products/Vancho-Thekkekara-s-Hot-Oven-Bakers-1667960818_1080x.jpg?v=1748193773">
+<div class="card-content">
+<h3>Vancho Cake</h3>
+<p>Delicious Vanilla&Chocolate combo</p>
+<div class="price">₹899/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20vancho%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://hotovenbakers.in/cdn/shop/products/Nutty-Bubbly-Thekkekara-s-Hot-Oven-Bakers-1667959838.jpg?v=1667959841">
+<div class="card-content">
+<h3>Nutty Bubble Cake</h3>
+<p>Luxury Nut Flavour</p>
+<div class="price">₹999</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20nutty%20bubble%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://lekshmibakers.com/wp-content/uploads/2023/11/1UDgzd9qnFmxUSl9Omh3OD7rnPAOXRDvBwSixnOXXNuwD7uK2Gw.png">
+<div class="card-content">
+<h3>Vancho Bubble Nut Cake</h3>
+<p>Vancho&Nutty Bubble combo</p>
+<div class="price">₹1099</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20vancho%20nutty%20bubble%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXo_2bCPwwLjsu8vL_3WfRFIGZfXAVHv8E4w&s">
+<div class="card-content">
+<h3>Raffaello</h3>
+<p>Rich White chocolate with Desicated Coconut</p>
+<div class="price">₹1099</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20reffaello%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdQYDpeaR30pM5zbnj8ibNvk1c5E8PmMrIpg&s">
+<div class="card-content">
+<h3>Strawberry delight</h3>
+<p>fresh&Rich Strawberry Flavour</p>
+<div class="price">₹849/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20strawberry%20delight" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPp4dZuZppyCy8Jf8409vRjduwErPeUGv0UA&s">
+<div class="card-content">
+<h3>Chocolate Truffle</h3>
+<p>Rich chocolate Flavour</p>
+<div class="price">₹1099/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20chocolate%20truffle%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://hotovenbakers.in/cdn/shop/products/White-Truffle-Hotoven-Bakers-1667961271.jpg?v=1667961273">
+<div class="card-content">
+<h3>White Chocolate Truffle</h3>
+<p>Rich Vanilla Flavour</p>
+<div class="price">₹1199/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20white%20chocolate%20truffle
+%20Cake" class="order-btn">
+Order 
+ </a>
+
+</div>
+</div>
+
+<div class="card">
+<img src="https://cdn.dotpe.in/longtail/store-items/5879759/rXDGpq9X.jpeg">
+<div class="card-content">
+<h3>Blueberry Truffle</h3>
+<p>Fresh&rich Blueberry Flavour</p>
+<div class="price">₹999/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20blueberry%20truffle%20Cake" class="order-btn">
+Order 
+ </a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://dms.mydukaan.io/original/jpeg/218027/713b56e1-1275-4115-a840-257fd823f144.png">
+<div class="card-content">
+<h3>Orange Truffle</h3>
+<p>Fresh&Rich Orange Flavour</p>
+<div class="price">₹799/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20orange%20truffle%20Cake" class="order-btn">
+Order 
+ </a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://www.angesdesucre.com/cdn/shop/files/BakedPistachioCheesecakeRecipe_2000x.jpg?v=1721818164">
+<div class="card-content">
+<h3>Pistachio Truffle</h3>
+<p>Rich Pista Flavour</p>
+<div class="price">₹1099/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20pistachio%20truffle%20Cake" class="order-btn">
+Order 
+ </a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlgJJ9fOSCAL_TRq6XeSYSY980ZBQjGmYI-Q&s">
+<div class="card-content">
+<h3>Kitkat Truffle</h3>
+<p>Rich kitkat Flavour</p>
+<div class="price">₹1249/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20kitkat%20truffle%20Cake" class="order-btn">
+Order 
+ </a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://theoven.in/wp-content/uploads/2024/02/Tender-Coconut-Pudding.png">
+<div class="card-content">
+<h3>Tender Coconut Truffle</h3>
+<p>Rich Tender Coconut Flavour</p>
+<div class="price">₹999/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20tender%20coconut%20truffle%20Cake" class="order-btn">
+Order 
+ </a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://www.cakehut.in/image/cache/catalog/2024/Snickers-600x600w.jpg.webp">
+<div class="card-content">
+<h3>Snickers Delight</h3>
+<p>Rich Snickers Flavour</p>
+<div class="price">₹1099/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20snickers%20delight" class="order-btn">
+Order 
+ </a>   
+</div>
+</div>
+
+<div class="card">
+<img src="https://theoven.in/wp-content/uploads/2023/02/spanish-delight-.png">
+<div class="card-content">
+<h3>Spanish Delight</h3>
+<p>Luxury Spanish Flavour</p>
+<div class="price">₹1149/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20spanish%20delight%20Cake" class="order-btn">
+Order 
+</a>
+</div>
+</div>
+
+<div class="card">
+<img src="https://preppykitchen.com/wp-content/uploads/2025/03/Mocha-Cake-Blog-1.jpg">
+<div class="card-content">
+<h3>Mocha Coffee</h3>
+<p>Rich Mocha Flavour</p>
+<div class="price">₹949/kg</div>
+<a href="https://wa.me/919995497881?text=I%20want%20to%20order%20mocha%20coffee%20Cake" class="order-btn">
+Order 
+</a>
+</div>
+</div>
+
+</section>
+
+<div class="section-title">
+<h2>Cake toppings and decorations are available at an additional cost</h2>
+
+</section>
+
+</div>
+<div class="card-content">
+
+</section>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    <p class="footer-text">
+        SINI_MAKES-2026 @ Designed By SANIN
+    </p>
+</footer>
+
+</body>
+</html>

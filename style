@@ -1,0 +1,165 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f4f8ff;
+    color:#222;
+}
+
+/* HEADER */
+
+header{
+    background:linear-gradient(135deg,#0a58ca,#6ea8fe);
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.logo{
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:50%;
+    background:white;
+    padding:10px;
+    margin-bottom:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+header h1{
+    font-size:65px;
+    letter-spacing:5px;
+}
+
+header p{
+    font-size:24px;
+    margin-top:10px;
+}
+
+/* NAVBAR */
+
+nav{
+    background:white;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:18px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+    z-index:999;
+    flex-wrap:wrap;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    background:#0a58ca;
+    padding:12px 22px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav a:hover{
+    background:#063d91;
+}
+
+section{
+    padding:80px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.section-title h2{
+    font-size:50px;
+    color:#0a58ca;
+}
+
+.section-title p{
+    color:#666;
+    margin-top:10px;
+    font-size:18px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.12);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:22px;
+    text-align:center;
+}
+
+.card-content h3{
+    color:#0a58ca;
+    margin-bottom:10px;
+}
+
+.price{
+    margin-top:12px;
+    font-size:24px;
+    font-weight:bold;
+}
+
+footer{
+    background:#071d3b;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+.btn{
+    display:inline-block;
+    padding:14px 33px;
+    background:#0a58ca;
+    color:white;
+    text-decoration:none;
+    border-radius:40px;
+    font-weight:bold;
+}
+
+.contact{
+    text-align:center;
+}
+
+@media(max-width:768px){
+
+    header h1{
+        font-size:40px;
+    }
+
+    .logo{
+        width:100px;
+        height:100px;
+    }
+
+}
